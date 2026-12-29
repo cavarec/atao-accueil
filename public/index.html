@@ -3,158 +3,340 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>atao.dev — Applications et réalisations</title>
-<meta name="description" content="atao.dev : développement web et applications, dont Cahier et VoxLab, hébergés sur Cloudflare.">
+<title>atao.dev — Applications web et logiciels métier</title>
+<meta name="description" content="atao.dev conçoit des applications web, des PWA et des logiciels métier simples et durables, hébergés sur Cloudflare : inventaire, éducation, santé, jeux et outils du quotidien.">
+<meta property="og:title" content="atao.dev — Applications web et logiciels métier">
+<meta property="og:description" content="Des outils simples, construits pour durer. 16 applications et réalisations, de l'inventaire informatique au jeu de géolocalisation breton.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atao.dev/">
+<meta property="og:image" content="https://atao.dev/img/logo-symbole.webp">
+<link rel="icon" href="/img/logo-symbole.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--navy:#101820;--ink:#1c2b38;--muted:#5b6b78;--orange:#f4530a;--orange2:#ff8a00;--cream:#fff8f1;--line:#f0e2d4;--radius:18px}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#101820;background:#ffffff}
-a{color:#101820}a:hover{color:#C2410C}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Outfit',sans-serif;color:var(--navy);line-height:1.12;margin:0}
+p{margin:0}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.logo{display:block;width:172px;height:40px;overflow:hidden;flex:0 0 auto}
+.logo img{display:block;width:186px;max-width:none;margin-left:-7px;margin-top:-25px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--cream);color:var(--orange)}
+nav a.cta{background:linear-gradient(120deg,var(--orange2),var(--orange));color:#fff}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#2a3d4f 0%,var(--navy) 55%);color:#eef3f7}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:64px 0 56px}
+.eyebrow{display:inline-block;font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);border:1px solid rgba(255,138,0,.45);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(34px,5.2vw,56px);font-weight:800}
+.hero h1 .grad{background:linear-gradient(100deg,var(--orange2),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:18px;font-size:18px;color:#c7d3dd;max-width:34em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--orange2),var(--orange));color:#fff}
+.btn-ghost{border-color:#3c5266;color:#eef3f7}
+.hero-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero-card img{display:block;width:100%;height:auto;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:560px}
+.stat{border-top:2px solid rgba(255,138,0,.55);padding-top:10px}
+.stat b{display:block;font-family:'Outfit',sans-serif;font-size:28px;color:#fff;line-height:1.1}
+.stat span{font-size:13px;color:#a9bcc9}
+section{padding:64px 0}
+.section-head{max-width:44em;margin-bottom:28px}
+.section-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.section-head p{margin-top:10px;color:var(--muted);font-size:17px}
+.kicker{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.filters button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{color:var(--muted);font-size:14px;margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(16,24,32,.10)}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--orange);background:#fff1e6;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.star{font-size:12px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--orange2),var(--orange));border-radius:999px;padding:4px 10px;white-space:nowrap}
+.card h3{font-size:21px;font-weight:700}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.card .link{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;color:var(--orange);text-decoration:none}
+.card.hidden{display:none}
+.services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.svc{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--cream)}
+.svc .num{font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;color:var(--orange)}
+.svc h3{font-size:20px;margin:8px 0}
+.svc p{color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{padding:22px;border-left:3px solid var(--orange2);background:#fff;border-radius:0 var(--radius) var(--radius) 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+.contact{background:radial-gradient(800px 420px at 10% -20%,#2a3d4f 0%,var(--navy) 60%);color:#eef3f7;text-align:center}
+.contact h2{color:#fff;font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.contact p{margin:14px auto 26px;color:#c7d3dd;max-width:36em;font-size:17px}
+footer{background:var(--navy);color:#8fa5b5;border-top:1px solid #22303d;padding:22px 0;font-size:14px}
+.footer-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:#c7d3dd;text-decoration:none}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr;padding:44px 0 40px;gap:28px}.hero-card{max-width:340px}section{padding:44px 0}nav a{padding:7px 9px;font-size:14px}.logo{width:140px;height:34px}.logo img{width:152px;margin-top:-21px}}
+@media (max-width:430px){.stat b{font-size:22px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:#ffffff">
-
-<!-- En-tête -->
-<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 64px;border-bottom:1px solid #F1E6DA">
-<a href="#accueil" aria-label="atao.dev, accueil" style="display:block;width:220px;height:49px;overflow:hidden">
-<img src="/img/logo-horizontal.webp" alt="atao.dev" style="display:block;width:237px;max-width:none;margin-left:-9px;margin-top:-32px">
-</a>
-<nav aria-label="Navigation principale" style="display:flex;flex-wrap:wrap;gap:8px 32px;font-family:'Outfit',sans-serif;font-weight:500;font-size:17px">
-<a href="#applications" style="text-decoration:none;padding:10px 0">Applications</a>
-<a href="#realisations" style="text-decoration:none;padding:10px 0">Réalisations</a>
-<a href="#contact" style="text-decoration:none;padding:10px 0">Contact</a>
-</nav>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#accueil" aria-label="atao.dev, accueil"><img src="/img/logo-horizontal.webp" alt="atao.dev"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a><a href="#services">Services</a><a href="#methode">Méthode</a><a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<!-- Hero -->
-<section id="accueil" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:96px 64px 88px;box-sizing:border-box">
-<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px">
-<p style="margin:0;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:#B45309">Développement web &amp; applications</p>
-<h1 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:72px;line-height:1.04;letter-spacing:-0.02em">Des outils simples, construits pour durer.</h1>
-<p style="margin:0;font-size:20px;line-height:1.6;color:#3F4A55;max-width:560px">atao.dev rassemble mes applications et mes réalisations, toutes hébergées sur Cloudflare : rapides, sobres et accessibles de partout.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<a href="#applications" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#101820;color:#ffffff;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;font-size:17px">Découvrir les applications</a>
-<a href="#realisations" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid #101820;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;font-size:17px">Voir les réalisations</a>
+<div class="hero" id="accueil">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Développement web &amp; logiciels métier</span>
+      <h1>Des outils simples,<br><span class="grad">construits pour durer.</span></h1>
+      <p class="lead">atao.dev conçoit des applications web, des PWA et des logiciels métier pour les écoles, les petites équipes et le quotidien — rapides, sobres et hébergés sur Cloudflare.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projets">Découvrir les projets</a>
+        <a class="btn btn-ghost" href="#contact">Un projet en tête ?</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>16</b><span>applications &amp; réalisations</span></div>
+        <div class="stat"><b>Cloudflare</b><span>Workers, D1, hébergement mondial</span></div>
+        <div class="stat"><b>PWA</b><span>installables, souvent hors-ligne</span></div>
+      </div>
+    </div>
+    <div class="hero-card"><img src="/img/logo-symbole.webp" alt="Logo atao.dev"></div>
+  </div>
 </div>
-</div>
-<div style="flex:1 1 360px;min-width:0;display:flex;justify-content:center">
-<div style="width:420px;max-width:100%;aspect-ratio:750/585;overflow:hidden;position:relative">
-<img src="/img/logo-symbole.webp" alt="Symbole atao.dev : un A en ruban orange et rouge avec les chevrons de code" style="position:absolute;width:167%;max-width:none;left:-33.3%;top:-33.3%">
-</div>
-</div>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Réalisations</p>
+      <h2>Seize projets, un même souci du terrain</h2>
+      <p>Chaque application répond à un besoin réel, rencontré en classe, au bureau ou à la maison. Filtrez par univers pour explorer.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" class="active" data-filter="tous">Tous</button>
+      <button type="button" data-filter="metier">Métier</button>
+      <button type="button" data-filter="education">Éducation</button>
+      <button type="button" data-filter="public">Grand public</button>
+      <button type="button" data-filter="jeux">Jeux &amp; culture</button>
+      <button type="button" data-filter="famille">Famille</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid">
+
+      <article class="card" data-cat="metier">
+        <div class="top"><span class="badge">Métier</span><span class="star">À la une</span></div>
+        <h3>Invanta</h3>
+        <p>Inventaire de parc informatique pour petites équipes : scan de codes-barres et QR à la caméra, sessions avec rapport d'écarts, mode hors-ligne, exports CSV, XLSX et Google Sheets.</p>
+        <div class="tags"><span>PWA</span><span>Cloudflare</span><span>D1 · R2</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Invanta">Demander une démo →</a>
+      </article>
+
+      <article class="card" data-cat="education">
+        <div class="top"><span class="badge">Éducation</span><span class="star">À la une</span></div>
+        <h3>Cahier</h3>
+        <p>Prise de notes manuscrites pensée pour la classe : vos cahiers et vos pages synchronisés entre tous vos appareils grâce à un simple code secret, sans compte à gérer.</p>
+        <div class="tags"><span>Application web</span><span>Workers · D1</span></div>
+        <a class="link" href="https://cahier.atao.dev">Ouvrir Cahier →</a>
+      </article>
+
+      <article class="card" data-cat="education">
+        <div class="top"><span class="badge">Éducation</span><span class="star">À la une</span></div>
+        <h3>VoxLab</h3>
+        <p>Le laboratoire de langues du lycée : préparez vos activités orales, faites travailler toute la classe en même temps, puis corrigez au lycée ou chez vous.</p>
+        <div class="tags"><span>Logiciel Windows</span><span>Classe entière</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=VoxLab">Demander une démo →</a>
+      </article>
+
+      <article class="card" data-cat="jeux">
+        <div class="top"><span class="badge">Jeux &amp; culture</span><span class="star">À la une</span></div>
+        <h3>Pelec'h</h3>
+        <p>« Pelec'h emaon e Breizh ? » — un jeu de géolocalisation limité à la Bretagne historique : 5 manches en panoramas 360°, défi du jour, classement et duels entre amis.</p>
+        <div class="tags"><span>Jeu web</span><span>Panoramax</span><span>Cloudflare · D1</span></div>
+        <a class="link" href="https://pelec.atao.dev">Jouer à Pelec'h →</a>
+      </article>
+
+      <article class="card" data-cat="metier">
+        <div class="top"><span class="badge">Métier</span></div>
+        <h3>Psychomot</h3>
+        <p>Logiciel de cotation des bilans psychomoteurs, centré sur le patient, pour les cabinets de psychomotricité.</p>
+        <div class="tags"><span>Logiciel Windows</span><span>Santé</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Psychomot">Demander une démo →</a>
+      </article>
+
+      <article class="card" data-cat="education">
+        <div class="top"><span class="badge">Éducation</span></div>
+        <h3>Supervision de salles</h3>
+        <p>Poste de supervision léger pour les salles informatiques : plan de la salle, miniatures des écrans, verrouillage, mode examen, Wake-on-LAN et messages aux élèves.</p>
+        <div class="tags"><span>Rust</span><span>Interface web</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Supervision%20de%20salles">Demander une démo →</a>
+      </article>
+
+      <article class="card" data-cat="metier">
+        <div class="top"><span class="badge">Métier</span></div>
+        <h3>Admissio</h3>
+        <p>Gestion des inscriptions et réinscriptions d'un lycée : les familles remplissent et signent le dossier en ligne, le secrétariat récupère chaque dossier chiffré, compatible Charlemagne.</p>
+        <div class="tags"><span>Rust</span><span>Windows</span><span>Dossiers chiffrés</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Admissio">Demander une démo →</a>
+      </article>
+
+      <article class="card" data-cat="jeux">
+        <div class="top"><span class="badge">Jeux &amp; culture</span></div>
+        <h3>BoardScore AI</h3>
+        <p>Trouvez votre jeu, jouez, on s'occupe des points : le classement de vos parties de jeux de société, calculé automatiquement.</p>
+        <div class="tags"><span>PWA</span><span>Jeux de société</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=BoardScore%20AI">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="public">
+        <div class="top"><span class="badge">Grand public</span></div>
+        <h3>JusteDose</h3>
+        <p>Moins de gaspillage, plus d'économies : la dose de lessive adaptée à votre eau et à votre lave-linge, avec une alerte à la fin du cycle.</p>
+        <div class="tags"><span>PWA</span><span>Quotidien</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=JusteDose">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="public">
+        <div class="top"><span class="badge">Grand public</span></div>
+        <h3>Douce bulle</h3>
+        <p>Une application de détente : respiration guidée, cohérence cardiaque, scan corporel, sons et histoires du soir. Fonctionne sans connexion, aucune donnée envoyée à l'extérieur.</p>
+        <div class="tags"><span>PWA hors-ligne</span><span>Bien-être</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Douce%20bulle">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="jeux">
+        <div class="top"><span class="badge">Jeux &amp; culture</span></div>
+        <h3>Résonances</h3>
+        <p>Dix tableaux artistiques interactifs, visuels et sonores, accompagnés de musique générative, réunis derrière un portail.</p>
+        <div class="tags"><span>Création interactive</span><span>Musique générative</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=R%C3%A9sonances">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="jeux">
+        <div class="top"><span class="badge">Jeux &amp; culture</span></div>
+        <h3>L'Hôte</h3>
+        <p>Jeu narratif : tu ouvres les yeux dans le corps d'un inconnu, à une autre époque. À toi de comprendre qui tu es — et comment en sortir.</p>
+        <div class="tags"><span>PWA</span><span>Jeu narratif</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=L%27H%C3%B4te">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="public">
+        <div class="top"><span class="badge">Grand public</span></div>
+        <h3>Loto Affichage</h3>
+        <p>Affichage automatique des numéros de loto sur grand écran, à partir de la voix de l'animateur : reconnaissance vocale locale, 100 % hors ligne, file de validation.</p>
+        <div class="tags"><span>Événementiel</span><span>Reconnaissance vocale</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Loto%20Affichage">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="famille">
+        <div class="top"><span class="badge">Famille</span></div>
+        <h3>Genea</h3>
+        <p>Arbre généalogique familial en ligne, avec comptes utilisateurs et choix de la branche à l'accueil, hébergé sur Cloudflare.</p>
+        <div class="tags"><span>Application web</span><span>Workers · D1</span></div>
+        <a class="link" href="https://genea.atao.dev">Ouvrir Genea →</a>
+      </article>
+
+      <article class="card" data-cat="famille">
+        <div class="top"><span class="badge">Famille</span></div>
+        <h3>À table !</h3>
+        <p>Qui mange quoi, quand, et qu'est-ce qu'on achète : présences, votes, menu de la semaine et liste de courses de la famille, sans la corvée.</p>
+        <div class="tags"><span>Application web</span><span>Famille</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=%C3%80%20table%20!">En savoir plus →</a>
+      </article>
+
+      <article class="card" data-cat="famille">
+        <div class="top"><span class="badge">Famille</span></div>
+        <h3>Defi-family</h3>
+        <p>Jeu familial multijoueur : l'écran de la télévision affiche la partie, chacun joue depuis son téléphone.</p>
+        <div class="tags"><span>Multijoueur</span><span>TV + téléphones</span></div>
+        <a class="link" href="mailto:rcavarec@gmail.com?subject=Defi-family">En savoir plus →</a>
+      </article>
+
+    </div>
+  </div>
 </section>
 
-<!-- Applications -->
-<section id="applications" style="padding:88px 64px;background:#FFF6EC;box-sizing:border-box;display:flex;flex-direction:column;gap:48px">
-<div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
-<h2 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:44px;letter-spacing:-0.01em">Mes applications</h2>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#3F4A55">Deux applications conçues pour le quotidien : prendre des notes partout, et faire parler toute une classe.</p>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:32px">
-
-<!-- Cahier -->
-<article style="flex:1 1 520px;min-width:0;background:#ffffff;border-radius:28px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px;box-shadow:0 1px 0 #F1E6DA">
-<div style="height:260px;border-radius:20px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;overflow:hidden">
-<img src="/img/cahier-logo.webp" alt="Logo Cahier : un C bleu avec un stylo et des lignes de texte" style="display:block;width:460px;max-width:none;flex:none">
-</div>
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<span style="padding:6px 14px;border-radius:999px;background:#0B3FA8;color:#ffffff;font-size:14px;font-weight:500">Application web</span>
-<span style="padding:6px 14px;border-radius:999px;background:#E4EEFF;color:#0B3FA8;font-size:14px;font-weight:500">Cloudflare Workers + D1</span>
-</div>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:36px">Cahier</h3>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#3F4A55">Vos cahiers et vos pages, synchronisés entre tous vos appareils grâce à un simple code secret. Rien à créer, aucun compte à gérer.</p>
-</div>
-<a href="mailto:rcavarec@gmail.com?subject=Cahier" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#0B3FA8;color:#ffffff;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;font-size:16px">Prendre contact à propos de Cahier</a>
-</article>
-
-<!-- VoxLab -->
-<article style="flex:1 1 520px;min-width:0;background:#ffffff;border-radius:28px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px;box-shadow:0 1px 0 #F1E6DA">
-<div style="height:260px;border-radius:20px;background:#F3FAFF;display:flex;align-items:center;justify-content:center;overflow:hidden">
-<img src="/img/voxlab-logo.webp" alt="Logo VoxLab : un casque audio et une bulle de dialogue avec une onde sonore" style="display:block;width:460px;max-width:none;flex:none">
-</div>
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<span style="padding:6px 14px;border-radius:999px;background:#0B3FA8;color:#ffffff;font-size:14px;font-weight:500">Application web</span>
-<span style="padding:6px 14px;border-radius:999px;background:#E4EEFF;color:#0B3FA8;font-size:14px;font-weight:500">Laboratoire de langues</span>
-</div>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:36px">VoxLab</h3>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#3F4A55">Le laboratoire de langues pensé pour votre cours : préparez vos activités orales, faites travailler toute la classe en même temps, puis corrigez au lycée ou chez vous.</p>
-</div>
-<a href="mailto:rcavarec@gmail.com?subject=VoxLab" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#0B3FA8;color:#ffffff;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;font-size:16px">Prendre contact à propos de VoxLab</a>
-</article>
-</div>
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Services</p>
+      <h2>Ce qu'atao.dev peut construire pour vous</h2>
+      <p>Des applications sur mesure, pensées pour les utilisateurs réels et les budgets raisonnables.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><span class="num">01</span><h3>Applications métier</h3><p>Inventaire, inscriptions, cotation de bilans, supervision de salles : des outils qui remplacent les tableurs et les logiciels vieillissants, au plus près de votre façon de travailler.</p></div>
+      <div class="svc"><span class="num">02</span><h3>PWA &amp; applications web</h3><p>Installables sur téléphone et ordinateur, souvent utilisables hors-ligne, sans passer par les stores : la simplicité du web, le confort d'une application.</p></div>
+      <div class="svc"><span class="num">03</span><h3>Hébergement Cloudflare</h3><p>Workers, bases D1 et déploiement automatique depuis GitHub : rapides partout dans le monde, sobres en coûts, faciles à maintenir dans la durée.</p></div>
+      <div class="svc"><span class="num">04</span><h3>Outils pour l'éducation</h3><p>Labo de langues, notes de classe, supervision des postes élèves : des solutions éprouvées en établissement scolaire, pensées pour les enseignants et les élèves.</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- Réalisations -->
-<section id="realisations" style="padding:88px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px">
-<div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
-<h2 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:44px;letter-spacing:-0.01em">Réalisations sur Cloudflare</h2>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#3F4A55">Sites, API et petits services déployés sur Workers, avec des bases D1 quand il faut stocker des données.</p>
-</div>
-
-<div style="display:flex;flex-wrap:wrap;gap:24px">
-<div style="flex:1 1 220px;min-width:0;padding:28px;border-radius:20px;background:#101820;color:#ffffff;display:flex;flex-direction:column;gap:6px">
-<span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:56px;line-height:1">12</span>
-<span style="font-size:16px;color:#E5E7EB">Workers déployés</span>
-</div>
-<div style="flex:1 1 220px;min-width:0;padding:28px;border-radius:20px;background:#101820;color:#ffffff;display:flex;flex-direction:column;gap:6px">
-<span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:56px;line-height:1">4</span>
-<span style="font-size:16px;color:#E5E7EB">Bases de données D1</span>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px">
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Création interactive</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">Résonances</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Des tableaux artistiques interactifs, accompagnés de musique générative.</p>
-</article>
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Application web · hors connexion</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">Douce bulle</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Une application de détente : respiration guidée, cohérence cardiaque, scan corporel, sons et histoires du soir. Fonctionne sans connexion.</p>
-</article>
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Application web · famille</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">À table !</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Qui mange quoi, quand, et qu'est-ce qu'on achète : présences, votes, menu de la semaine et liste de courses de la famille.</p>
-</article>
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Application web · PWA</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">JusteDose</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Moins de gaspillage, plus d'économies : calcule la dose de lessive adaptée à votre eau et à votre lave-linge, puis vous prévient à la fin du cycle.</p>
-</article>
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Application web · PWA</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">BoardScore AI</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Trouvez votre jeu, jouez, on s'occupe des points : le classement de vos parties de jeux de société, calculé automatiquement.</p>
-</article>
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Jeu narratif · PWA</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">L'Hôte</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Tu ouvres les yeux dans le corps d'un inconnu, à une autre époque.</p>
-</article>
-<article style="padding:28px 28px 32px;border-radius:20px;background:#FFF6EC;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9A3412">Logiciel métier</span>
-<h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:700;font-size:28px">Psychomot</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55">Un logiciel pour les cabinets de psychomotricité.</p>
-</article>
-</div>
+<section id="methode">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Méthode</p>
+      <h2>Simple, éprouvé, durable</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Partir du terrain</h3><p>Chaque projet naît d'un usage réel et d'utilisateurs identifiés, pas d'une maquette abstraite.</p></div>
+      <div class="step"><h3>Livrer tôt, ajuster vite</h3><p>Une première version utilisable rapidement, puis des améliorations guidées par les retours des utilisateurs.</p></div>
+      <div class="step"><h3>Rester sobre</h3><p>Peu de dépendances, des données maîtrisées, un hébergement économique : l'outil doit durer des années.</p></div>
+      <div class="step"><h3>Accompagner</h3><p>Déploiement, formation des utilisateurs et évolutions : un interlocuteur unique, du premier échange à la maintenance.</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- Contact / pied de page -->
-<footer id="contact" style="padding:56px 64px;border-top:1px solid #F1E6DA;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
-<div style="width:260px;height:68px;overflow:hidden;flex:none">
-<img src="/img/logo-created-by.webp" alt="Created by atao.dev" style="display:block;width:100%;max-width:none;margin-top:0">
-</div>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#3F4A55;max-width:440px">Un projet, une idée, une application à construire ? <a href="mailto:rcavarec@gmail.com" style="font-weight:600">rcavarec@gmail.com</a></p>
-<p style="margin:0;font-size:14px;color:#3F4A55;width:100%">© 2026 atao.dev — Hébergé sur Cloudflare</p>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Un projet, une idée, une application à construire ?</h2>
+    <p>Décrivez votre besoin en quelques lignes — un outil métier, une PWA, un outil pour votre établissement — et recevez un premier avis honnête sur la faisabilité.</p>
+    <a class="btn btn-primary" href="mailto:rcavarec@gmail.com?subject=Projet%20atao.dev">Écrire à atao.dev</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© 2026 atao.dev — Hébergé sur Cloudflare</span>
+    <span><a href="#projets">Projets</a> · <a href="#services">Services</a> · <a href="mailto:rcavarec@gmail.com">rcavarec@gmail.com</a></span>
+  </div>
 </footer>
 
-</div>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('#grid .card');
+  var count=document.getElementById('count');
+  function apply(filter){
+    var visible=0;
+    cards.forEach(function(card){
+      var show=(filter==='tous'||card.getAttribute('data-cat')===filter);
+      card.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    count.textContent=visible+' projet'+(visible>1?'s':'')+' affiché'+(visible>1?'s':'');
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      buttons.forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      apply(btn.getAttribute('data-filter'));
+    });
+  });
+  apply('tous');
+})();
+</script>
 </body>
 </html>
