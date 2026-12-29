@@ -1,7 +1,7 @@
 # atao.dev — site vitrine
 
 Site statique professionnel présentant les 16 applications et réalisations
-d'atao.dev (sélection validée le 2026-12-29) : Invanta, Cahier, VoxLab,
+d'atao.dev (sélection validée le 2026-12-29) : Ordik (dépôt Invanta), Cahier, VoxLab,
 Pelec'h, Psychomot, Supervision de salles, Admissio, BoardScore AI, JusteDose,
 Douce bulle, Résonances, L'Hôte, Loto Affichage, Genea, À table ! et
 Defi-family. Filtres par univers (Métier, Éducation, Grand public,
